@@ -1,9 +1,24 @@
-export type AppView = "curriculum" | "instructor" | "self-paced" | "starters" | "glossary";
+export type AppView =
+  | "overview"
+  | "getting-started"
+  | "setup"
+  | "curriculum"
+  | "assignments"
+  | "resources"
+  | "instructor-guide"
+  | "solutions"
+  | "glossary";
 
-export const APP_VIEWS: Array<{ id: AppView; label: string }> = [
-  { id: "curriculum", label: "Curriculum" },
-  { id: "instructor", label: "Instructor" },
-  { id: "self-paced", label: "Self-Paced" },
-  { id: "starters", label: "Starter/Solutions" },
+export const PRIMARY_VIEWS: Array<{ id: AppView; label: string }> = [
+  { id: "overview", label: "Overview" },
+  { id: "getting-started", label: "Getting Started" },
+  { id: "setup", label: "Setup" }
+];
+
+export const SUPPORT_VIEWS: Array<{ id: AppView; label: string }> = [
+  { id: "assignments", label: "Assignments" },
+  { id: "resources", label: "Resources" },
+  { id: "instructor-guide", label: "Instructor Guide" },
+  { id: "solutions", label: "Solutions" },
   { id: "glossary", label: "Glossary" }
 ];

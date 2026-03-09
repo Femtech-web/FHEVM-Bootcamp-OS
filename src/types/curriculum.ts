@@ -38,6 +38,14 @@ export type WeekModule = {
   title: string;
   milestone: string;
   estimatedTime: string;
+  introVideo: {
+    title: string;
+    embedUrl: string;
+    duration: string;
+    weekScope: string;
+    buildOutcome: string;
+    gradingFocus: string;
+  };
   outcomes: string[];
   lessons: Lesson[];
   weekDeliverable: string;

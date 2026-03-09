@@ -6,6 +6,14 @@ export const WEEK_MODULES: WeekModule[] = [
     title: "FHEVM Foundations",
     milestone: "Deploy your first encrypted smart contract",
     estimatedTime: "8-10 hours",
+    introVideo: {
+      title: "Week 1 Intro",
+      embedUrl: "https://www.youtube.com/embed/VIDEO_ID_WEEK_1",
+      duration: "1-2 min",
+      weekScope: "Understand FHEVM basics and set up your first confidential contract project.",
+      buildOutcome: "Deploy a basic confidential contract and validate environment setup.",
+      gradingFocus: "Setup reproducibility, core confidentiality logic, and explanation clarity."
+    },
     outcomes: [
       "Explain FHEVM in practical terms to a non-cryptography audience",
       "Run a working local FHEVM setup with confidence checks",
@@ -68,6 +76,14 @@ export const WEEK_MODULES: WeekModule[] = [
     title: "Secure Contract Logic + Testing",
     milestone: "Build ACL-correct decrypt and input handling flows",
     estimatedTime: "10-12 hours",
+    introVideo: {
+      title: "Week 2 Intro",
+      embedUrl: "https://www.youtube.com/embed/VIDEO_ID_WEEK_2",
+      duration: "1-2 min",
+      weekScope: "Implement secure access control and encrypted decision logic.",
+      buildOutcome: "Deliver an ACL-safe contract module with robust tests.",
+      gradingFocus: "Permission correctness, rejection tests, and secure input handling."
+    },
     outcomes: [
       "Apply least-privilege ACL patterns in contract logic",
       "Use encrypted inputs and conditions without leaking private data",
@@ -84,7 +100,7 @@ export const WEEK_MODULES: WeekModule[] = [
         plainLanguageSummary:
           "You will decide who can read what, then enforce that rule directly in smart contract logic.",
         technicalFocus: ["allowThis/allowTransient", "Permission scope", "Operator boundaries"],
-        handsOnTask: "Implement role-based access for employer, employee, and manager-style roles.",
+        handsOnTask: "Implement role-based access for employer and employee roles.",
         successCheck: "Unauthorized reads fail consistently in tests."
       },
       {
@@ -130,6 +146,14 @@ export const WEEK_MODULES: WeekModule[] = [
     title: "Confidential Tokens + Frontend Integration",
     milestone: "Ship a working full-stack confidential token flow",
     estimatedTime: "10-12 hours",
+    introVideo: {
+      title: "Week 3 Intro",
+      embedUrl: "https://www.youtube.com/embed/VIDEO_ID_WEEK_3",
+      duration: "1-2 min",
+      weekScope: "Ship confidential token actions with frontend encrypt/decrypt integration.",
+      buildOutcome: "Build wrap, unwrap, send, and decrypt UX end-to-end.",
+      gradingFocus: "Functional token flow, relayer integration quality, and UX clarity."
+    },
     outcomes: [
       "Use ERC-7984/OpenZeppelin confidential token patterns correctly",
       "Integrate relayer-based encrypt/decrypt in frontend transactions",
@@ -192,6 +216,14 @@ export const WEEK_MODULES: WeekModule[] = [
     title: "Production Readiness + Capstone",
     milestone: "Deliver and present a deployable confidential dApp",
     estimatedTime: "12-14 hours",
+    introVideo: {
+      title: "Week 4 Intro",
+      embedUrl: "https://www.youtube.com/embed/VIDEO_ID_WEEK_4",
+      duration: "1-2 min",
+      weekScope: "Harden your project for deployment and final presentation.",
+      buildOutcome: "Deliver a complete confidential dApp capstone package.",
+      gradingFocus: "Production readiness, security posture, and communication quality."
+    },
     outcomes: [
       "Perform architecture and security readiness review",
       "Prepare deployment assets, runbook, and documentation",

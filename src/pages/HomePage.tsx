@@ -2,6 +2,7 @@ import { SITE_META, LEARNING_MODES } from "@/config/site";
 import type { DeliveryMode } from "@/types/curriculum";
 import { Badge } from "@/components/common/Badge";
 import { Card } from "@/components/common/Card";
+import { WEEK_MODULES } from "@/content/weeks/modules";
 
 type HomePageProps = {
   mode: DeliveryMode;
@@ -29,6 +30,21 @@ export function HomePage({ mode }: HomePageProps) {
         </ul>
       </Card>
 
+      <Card>
+        <h3 style={{ marginTop: 0 }}>Bootcamp structure at a glance</h3>
+        <div className="grid grid-2">
+          {WEEK_MODULES.map((week) => (
+            <div className="card" key={week.week}>
+              <p className="code-style" style={{ marginTop: 0, marginBottom: 6 }}>
+                Week {week.week}
+              </p>
+              <p style={{ fontWeight: 700, marginTop: 0, marginBottom: 6 }}>{week.title}</p>
+              <p className="muted" style={{ margin: 0 }}>{week.milestone}</p>
+            </div>
+          ))}
+        </div>
+      </Card>
+
       <div className="grid grid-2">
         <Card>
           <h3 style={{ marginTop: 0 }}>Current mode</h3>
@@ -47,6 +63,15 @@ export function HomePage({ mode }: HomePageProps) {
           </ul>
         </Card>
       </div>
+
+      <Card>
+        <h3 style={{ marginTop: 0 }}>How to start in 3 steps</h3>
+        <ol style={{ marginBottom: 0, paddingLeft: 20 }}>
+          <li>Open <strong>Getting Started</strong> and complete setup prerequisites.</li>
+          <li>Go to <strong>Curriculum</strong> and begin with Week 1 lessons.</li>
+          <li>Submit weekly homework using the <strong>Assignments</strong> rubric.</li>
+        </ol>
+      </Card>
     </section>
   );
 }
