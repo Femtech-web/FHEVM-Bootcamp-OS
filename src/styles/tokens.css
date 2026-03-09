@@ -1,0 +1,36 @@
+:root {
+  --bg: #0b0b0f;
+  --surface: #111218;
+  --surface-soft: #161821;
+  --border: #1e1f27;
+  --text: #e6e6e6;
+  --muted: #a0a0a8;
+  --accent: #7c6cff;
+  --accent-soft: #d9d3ff;
+  --success: #32d296;
+  --warn: #ffc857;
+
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", "SFMono-Regular", monospace;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --shadow-soft: 0 16px 40px rgba(0, 0, 0, 0.25);
+}
+
+:root[data-font="satoshi"] {
+  --font-sans: "Satoshi", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:root[data-mode="light"] {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-soft: #f5f6fa;
+  --border: #e6e6eb;
+  --text: #111111;
+  --muted: #6b6b76;
+  --accent: #5b4cff;
+  --accent-soft: #ece9ff;
+  --shadow-soft: 0 16px 40px rgba(20, 20, 40, 0.08);
+}
