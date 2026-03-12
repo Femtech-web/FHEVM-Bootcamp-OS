@@ -16,6 +16,25 @@ export function InstructorPage() {
           <h3 style={{ marginTop: 0 }}>Week {note.week} Teaching Notes</h3>
           <div className="grid grid-2">
             <div>
+              <h4>Suggested live session plan</h4>
+              <ul style={{ paddingLeft: 20 }}>
+                {note.liveSessionPlan.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h4>Review checkpoints</h4>
+              <ul style={{ paddingLeft: 20 }}>
+                {note.reviewCheckpoints.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="grid grid-2">
+            <div>
               <h4>Facilitation tips</h4>
               <ul style={{ paddingLeft: 20 }}>
                 {note.facilitationTips.map((item) => (
@@ -33,8 +52,15 @@ export function InstructorPage() {
             </div>
           </div>
           <h4>Office hour plan</h4>
-          <ul style={{ paddingLeft: 20, marginBottom: 0 }}>
+          <ul style={{ paddingLeft: 20 }}>
             {note.officeHourPlan.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+
+          <h4>Grading turnaround</h4>
+          <ul style={{ paddingLeft: 20, marginBottom: 0 }}>
+            {note.gradingTurnaround.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>

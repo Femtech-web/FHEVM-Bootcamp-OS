@@ -13,7 +13,7 @@ body,
 }
 
 body {
-  background: radial-gradient(circle at 10% -15%, #231646 0%, var(--bg) 40%);
+  background: var(--page-bg);
   color: var(--text);
   font-family: var(--font-sans);
   line-height: 1.62;
@@ -38,6 +38,14 @@ a {
 
 .docs-content {
   min-width: 0;
+}
+
+.sidebar-shell {
+  position: relative;
+}
+
+.sidebar-backdrop {
+  display: none;
 }
 
 .sidebar,
@@ -123,12 +131,18 @@ a {
   padding: 6px 10px;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: rgba(124, 108, 255, 0.12);
-  color: var(--accent-soft);
+  background: var(--badge-bg);
+  color: var(--badge-text);
   font-size: 0.76rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-weight: 600;
+}
+
+:root[data-mode="light"] .sidebar,
+:root[data-mode="light"] .panel,
+:root[data-mode="light"] .top-nav {
+  background: var(--surface);
 }
 
 .card {
@@ -250,10 +264,29 @@ a {
   font: inherit;
 }
 
+.top-nav-search-hint {
+  margin-top: 6px;
+  color: #b03a48;
+  font-size: 0.8rem;
+}
+
 .top-nav-actions {
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+.mobile-nav-toggle {
+  display: none;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-soft);
+  color: var(--text);
+  min-height: 40px;
+  min-width: 40px;
+  padding: 0 10px;
+  font-size: 1.05rem;
+  cursor: pointer;
 }
 
 .theme-toggle {
@@ -426,21 +459,47 @@ a {
   cursor: pointer;
 }
 
+@media (min-width: 1025px) {
+  html,
+  body,
+  .sidebar,
+  .docs-content {
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  .sidebar::-webkit-scrollbar,
+  .docs-content::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+}
+
 @media (max-width: 1024px) {
   .top-nav {
     grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 10px 12px;
   }
 
   .docs-body {
     grid-template-columns: 1fr;
     padding: 10px 12px 16px;
+    gap: 12px;
   }
 
   .sidebar {
-    position: relative;
+    position: absolute;
+    left: 0;
     top: 0;
-    height: auto;
-    max-height: none;
+    width: min(84vw, 320px);
+    height: 100vh;
+    max-height: 100vh;
+    border-radius: 0 14px 14px 0;
+    transform: translateX(-108%);
+    transition: transform 220ms ease;
+    z-index: 2;
   }
 
   .grid-2 {
@@ -449,5 +508,134 @@ a {
 
   .grid-3 {
     grid-template-columns: 1fr;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .heading-xl {
+    font-size: 1.75rem;
+  }
+
+  .week-link,
+  .theme-toggle,
+  .lesson-tabs button,
+  .mode-toggle button,
+  .copy-btn {
+    min-height: 44px;
+  }
+
+  .week-link {
+    padding: 10px 12px;
+  }
+
+  .card {
+    padding: 12px;
+  }
+
+  .top-nav-actions {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .brand-block {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .mobile-nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sidebar-shell {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    pointer-events: none;
+  }
+
+  .sidebar-shell.open {
+    pointer-events: auto;
+  }
+
+  .sidebar-shell.open .sidebar {
+    transform: translateX(0);
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: absolute;
+    inset: 0;
+    border: 0;
+    background: rgba(5, 6, 10, 0.48);
+    opacity: 0;
+    transition: opacity 220ms ease;
+    pointer-events: none;
+  }
+
+  .sidebar-shell.open .sidebar-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .top-nav-search input {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 640px) {
+  .docs-body {
+    padding: 8px 10px 14px;
+  }
+
+  .panel {
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .sidebar {
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  .heading-xl {
+    font-size: 1.5rem;
+    letter-spacing: -0.015em;
+  }
+
+  .mode-toggle {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .mode-toggle button {
+    flex: 1;
+    text-align: center;
+  }
+
+  .lesson-tabs {
+    gap: 6px;
+  }
+
+  .lesson-tabs button {
+    flex: 1 1 calc(50% - 6px);
+    text-align: center;
+    padding: 10px 12px;
+  }
+
+  .top-nav-search input {
+    font-size: 16px;
+  }
+
+  .rubric-table {
+    font-size: 0.9rem;
+  }
+
+  .rubric-table th,
+  .rubric-table td {
+    padding: 8px 6px;
   }
 }

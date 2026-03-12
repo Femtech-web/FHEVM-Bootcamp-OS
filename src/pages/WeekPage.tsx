@@ -2,9 +2,11 @@ import { useMemo, useState } from "react";
 import { WEEK_MODULES } from "@/content/weeks/modules";
 import { HOMEWORK_ASSIGNMENTS } from "@/content/homework/assignments";
 import { INSTRUCTOR_NOTES } from "@/content/instructor/notes";
+import { SELF_PACED_CHECKPOINTS } from "@/content/self-paced/checkpoints";
 import { REPOSITORY_PACKS } from "@/content/starters/repositories";
 import { Badge } from "@/components/common/Badge";
 import { Card } from "@/components/common/Card";
+import { CodeBlock } from "@/components/common/CodeBlock";
 import { WeekTimeline } from "@/components/learning/WeekTimeline";
 import { HomeworkCard } from "@/components/learning/HomeworkCard";
 import { RubricTable } from "@/components/learning/RubricTable";
@@ -22,11 +24,12 @@ export function WeekPage({ week, mode }: WeekPageProps) {
   const module = WEEK_MODULES.find((item) => item.week === week);
   const homework = HOMEWORK_ASSIGNMENTS.find((item) => item.week === week);
   const notes = INSTRUCTOR_NOTES.find((item) => item.week === week);
+  const selfPaced = SELF_PACED_CHECKPOINTS.find((item) => item.week === week);
   const repoPack = REPOSITORY_PACKS.find((item) => item.week === week);
   const progress = useMemo(() => Math.round((week / WEEK_MODULES.length) * 100), [week]);
   const hasRealVideo = useMemo(() => !module?.introVideo.embedUrl.includes("VIDEO_ID"), [module]);
 
-  if (!module || !homework || !notes) {
+  if (!module || !homework || !notes || !selfPaced) {
     return (
       <section className="panel">
         <p>Week content not found.</p>
@@ -119,6 +122,53 @@ export function WeekPage({ week, mode }: WeekPageProps) {
             <li>Use pass criteria as your acceptance gate before advancing.</li>
             <li>Log unresolved issues and compare with solution repo after attempt.</li>
           </ul>
+        )}
+      </Card>
+
+      <Card>
+        <h3 style={{ marginTop: 0 }}>Checklist</h3>
+        {mode === "cohort" ? (
+          <div className="grid grid-2">
+            <div>
+              <h4>Live delivery checklist</h4>
+              <ul style={{ paddingLeft: 20 }}>
+                {notes.liveSessionPlan.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h4>Submission and review checklist</h4>
+              <ul style={{ paddingLeft: 20, marginBottom: 0 }}>
+                {[
+                  "Confirm the learner completed the starter before looking at the solution",
+                  ...notes.reviewCheckpoints,
+                  ...notes.gradingTurnaround
+                ].map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ) : (
+          <div className="grid grid-2">
+            <div>
+              <h4>Independent completion checklist</h4>
+              <ul style={{ paddingLeft: 20 }}>
+                {[...selfPaced.soloRhythm, ...selfPaced.minimumCompletion].map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h4>Recovery path if blocked</h4>
+              <ul style={{ paddingLeft: 20, marginBottom: 0 }}>
+                {selfPaced.recoveryPlan.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
         )}
       </Card>
 
@@ -291,6 +341,64 @@ export function WeekPage({ week, mode }: WeekPageProps) {
               ))}
             </ul>
           </Card>
+
+          {module.runGuide && (
+            <Card>
+              <h3 style={{ marginTop: 0 }}>Run This Week</h3>
+
+              <h4>Prerequisites</h4>
+              <ul style={{ paddingLeft: 20 }}>
+                {module.runGuide.prerequisites.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+
+              <h4>Terminal workflow</h4>
+              <div className="stack">
+                {module.runGuide.terminalSteps.map((step) => (
+                  <div key={step.title} className="card">
+                    <p className="code-style" style={{ marginTop: 0, marginBottom: 10 }}>
+                      {step.title}
+                    </p>
+                    <CodeBlock code={step.code} />
+                  </div>
+                ))}
+              </div>
+
+              {module.runGuide.browserSteps && module.runGuide.browserSteps.length > 0 && (
+                <>
+                  <h4>Browser steps</h4>
+                  <ul style={{ paddingLeft: 20 }}>
+                    {module.runGuide.browserSteps.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+
+              {module.runGuide.verification && module.runGuide.verification.length > 0 && (
+                <>
+                  <h4>Verification checklist</h4>
+                  <ul style={{ paddingLeft: 20 }}>
+                    {module.runGuide.verification.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+
+              {module.runGuide.troubleshooting && module.runGuide.troubleshooting.length > 0 && (
+                <>
+                  <h4>Troubleshooting notes</h4>
+                  <ul style={{ paddingLeft: 20, marginBottom: 0 }}>
+                    {module.runGuide.troubleshooting.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </Card>
+          )}
         </>
       )}
     </section>

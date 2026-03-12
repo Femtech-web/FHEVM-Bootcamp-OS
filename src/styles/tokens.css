@@ -1,5 +1,6 @@
 :root {
   --bg: #0b0b0f;
+  --page-bg: var(--bg);
   --surface: #111218;
   --surface-soft: #161821;
   --border: #1e1f27;
@@ -7,6 +8,8 @@
   --muted: #a0a0a8;
   --accent: #7c6cff;
   --accent-soft: #d9d3ff;
+  --badge-bg: rgba(124, 108, 255, 0.12);
+  --badge-text: #d9d3ff;
   --success: #32d296;
   --warn: #ffc857;
 
@@ -25,6 +28,7 @@
 
 :root[data-mode="light"] {
   --bg: #fafafa;
+  --page-bg: var(--bg);
   --surface: #ffffff;
   --surface-soft: #f5f6fa;
   --border: #e6e6eb;
@@ -32,5 +36,7 @@
   --muted: #6b6b76;
   --accent: #5b4cff;
   --accent-soft: #ece9ff;
+  --badge-bg: #ece9ff;
+  --badge-text: #2b1e8d;
   --shadow-soft: 0 16px 40px rgba(20, 20, 40, 0.08);
 }

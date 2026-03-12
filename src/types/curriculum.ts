@@ -31,6 +31,9 @@ export type InstructorNote = {
   facilitationTips: string[];
   commonMistakes: string[];
   officeHourPlan: string[];
+  liveSessionPlan: string[];
+  gradingTurnaround: string[];
+  reviewCheckpoints: string[];
 };
 
 export type WeekModule = {
@@ -50,4 +53,24 @@ export type WeekModule = {
   lessons: Lesson[];
   weekDeliverable: string;
   resources: Array<{ label: string; href: string }>;
+  runGuide?: {
+    prerequisites: string[];
+    terminalSteps: Array<{
+      title: string;
+      code: string;
+    }>;
+    browserSteps?: string[];
+    verification?: string[];
+    troubleshooting?: string[];
+  };
+};
+
+export type SelfPacedCheckpoint = {
+  week: number;
+  targetHours: string;
+  checkpoints: string[];
+  passCriteria: string[];
+  soloRhythm: string[];
+  recoveryPlan: string[];
+  minimumCompletion: string[];
 };

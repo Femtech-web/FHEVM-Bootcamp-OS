@@ -7,11 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "lint": "eslint .",
-    "week:1": "bash ./scripts/week-1.sh",
-    "week:2": "bash ./scripts/week-2.sh",
-    "week:3": "bash ./scripts/week-3.sh",
-    "week:4": "bash ./scripts/week-4.sh"
+    "lint": "eslint ."
   },
   "dependencies": {
     "clsx": "^2.1.1",

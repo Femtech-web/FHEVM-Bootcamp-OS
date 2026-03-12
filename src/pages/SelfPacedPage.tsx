@@ -37,6 +37,38 @@ export function SelfPacedPage() {
               </ul>
             </div>
           </div>
+
+          <div className="grid grid-2">
+            <div>
+              <h4>Recommended solo rhythm</h4>
+              <ul style={{ paddingLeft: 20 }}>
+                {block.soloRhythm.map((item) => (
+                  <li key={item} style={{ marginBottom: 6 }}>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h4>Recovery plan if blocked</h4>
+              <ul style={{ paddingLeft: 20 }}>
+                {block.recoveryPlan.map((item) => (
+                  <li key={item} style={{ marginBottom: 6 }}>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <h4>Minimum completion bar</h4>
+          <ul style={{ paddingLeft: 20, marginBottom: 0 }}>
+            {block.minimumCompletion.map((item) => (
+              <li key={item} style={{ marginBottom: 6 }}>
+                {item}
+              </li>
+            ))}
+          </ul>
         </Card>
       ))}
     </section>

@@ -52,6 +52,21 @@ export function GettingStartedPage({ mode }: GettingStartedPageProps) {
       </Card>
 
       <Card>
+        <h3 style={{ marginTop: 0 }}>How starter and solution repos work</h3>
+        <p className="muted" style={{ marginTop: 0 }}>
+          You are not expected to start from an empty repository every week. Each starter repo is a runnable guided
+          scaffold, and each solution repo is the completed reference implementation.
+        </p>
+        <ul style={{ marginBottom: 0, paddingLeft: 20 }}>
+          <li>Use <strong>starter</strong> repos as your main learner workspace.</li>
+          <li>Starter repos include project structure, dependencies, and enough baseline code to reduce setup friction.</li>
+          <li>Your job is to complete, extend, or validate the required behavior for that week.</li>
+          <li>Use <strong>solution</strong> repos only after your own attempt, to compare architecture and behavior.</li>
+          <li>The goal is to spend time learning FHEVM concepts and product flows, not rebuilding boilerplate every week.</li>
+        </ul>
+      </Card>
+
+      <Card>
         <h3 style={{ marginTop: 0 }}>Learning mode guidance</h3>
         <p className="muted" style={{ marginTop: 0 }}>
           Current mode: <strong>{mode === "cohort" ? "Cohort" : "Self-paced"}</strong>
