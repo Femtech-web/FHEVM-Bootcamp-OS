@@ -20,6 +20,39 @@ export function HomePage({ mode }: HomePageProps) {
       </p>
 
       <Card>
+        <h3 style={{ marginTop: 0 }}>5-minute demo walkthrough</h3>
+        <p className="muted" style={{ marginTop: 0 }}>
+          Watch the full curriculum walkthrough, sample lesson flow, and homework design overview.
+        </p>
+        <div
+          style={{
+            position: "relative",
+            width: "100%",
+            paddingTop: "56.25%",
+            borderRadius: 18,
+            overflow: "hidden",
+            border: "1px solid var(--border)",
+            background: "var(--surface-elevated)",
+          }}
+        >
+          <iframe
+            src="https://www.youtube.com/embed/rW3C-GYQA4g?si=-p5ehgYI95siiL9b"
+            title="FHEVM Bootcamp OS Demo"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              border: 0,
+            }}
+          />
+        </div>
+      </Card>
+
+      <Card>
         <h3 style={{ marginTop: 0 }}>Who this is for</h3>
         <ul style={{ marginBottom: 0, paddingLeft: 20 }}>
           {SITE_META.audience.map((audience) => (

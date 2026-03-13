@@ -4,6 +4,12 @@ Interactive learning platform for a complete 4-week FHEVM bootcamp on the Zama P
 
 This repository contains the website experience (curriculum, assignments, rubrics, setup, instructor guidance, and resources). It is designed to work with the companion code repository: **FHEVM-Bootcamp-Code**.
 
+## Demo Video
+
+Watch the full 5-minute bootcamp walkthrough:
+
+https://youtu.be/rW3C-GYQA4g?si=-p5ehgYI95siiL9b
+
 ## What This Project Delivers
 
 - Full 4-week curriculum from fundamentals to production-ready confidential dApps.

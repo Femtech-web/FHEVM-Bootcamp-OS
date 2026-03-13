@@ -351,7 +351,7 @@ npm run test`
     estimatedTime: "12-14 hours",
     introVideo: {
       title: "Week 4 Intro",
-      embedUrl: "https://www.youtube.com/embed/VIDEO_ID_WEEK_4",
+      embedUrl: "https://www.youtube.com/embed/7w5p5zAMZv8?si=40FJeSmMzdk9GMrf",
       duration: "1-2 min",
       weekScope: "Build and ship a confidential blind auction with a demo-ready frontend and standard ERC7984 token flow.",
       buildOutcome: "Deliver a capstone that combines public ERC20 funding, ERC7984 wrapping, encrypted bidding, public winner reveal, winner claim, and loser refunds.",
