@@ -6,6 +6,8 @@ This repository contains the website experience (curriculum, assignments, rubric
 
 ## Demo Video
 
+[![Watch the FHEVM Bootcamp OS demo](https://img.youtube.com/vi/rW3C-GYQA4g/maxresdefault.jpg)](https://youtu.be/rW3C-GYQA4g?si=-p5ehgYI95siiL9b)
+
 Watch the full 5-minute bootcamp walkthrough:
 
 https://youtu.be/rW3C-GYQA4g?si=-p5ehgYI95siiL9b
