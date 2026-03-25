@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { TopNav } from "@/components/layout/TopNav";
 import { HomePage } from "@/pages/HomePage";
@@ -144,6 +145,7 @@ export default function App() {
           {renderMainContent()}
         </section>
       </section>
+      <Analytics />
     </main>
   );
 }
